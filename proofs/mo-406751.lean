@@ -1,0 +1,9 @@
+import OMAStatements.S_mo_406751
+import Mathlib
+
+open OMA.S_mo_406751
+
+theorem OMA.solution : type_of% @OMA.S_mo_406751.main := by
+  intro n π S
+  rw [Multiset.map_id', ← Finset.val_inj, Finset.image_val_of_injOn π.injective.injOn]
+  exact eq_comm
