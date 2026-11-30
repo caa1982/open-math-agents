@@ -1,0 +1,14 @@
+import OMAStatements.S_mo_252607
+import Mathlib
+
+open OMA.S_mo_252607
+
+theorem OMA.solution : type_of% @OMA.S_mo_252607.main := by
+  intro Ω _ μ _ d X t B hB
+  have hset : {ω | ∃ i, t ≤ |X i ω|} = ⋃ i, {ω | t ≤ |X i ω|} := by
+    ext ω; simp
+  rw [hset]
+  calc μ.real (⋃ i, {ω | t ≤ |X i ω|}) ≤ ∑ i, μ.real {ω | t ≤ |X i ω|} :=
+        MeasureTheory.measureReal_iUnion_fintype_le _
+    _ ≤ ∑ _i : Fin d, B := Finset.sum_le_sum (fun i _ => hB i)
+    _ = (d:ℝ) * B := by simp
